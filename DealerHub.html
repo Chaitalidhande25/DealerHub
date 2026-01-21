@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Enquiry Form</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #0073b1; /* Blue background */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    .form-container {
+        background: #fff;
+        border-radius: 12px;
+        width: 500px;
+        padding: 20px 40px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .logo {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .logo img {
+        max-width: 200px;
+    }
+    h2 {
+        text-align: center;
+        color: #00475a;
+        margin-bottom: 20px;
+    }
+    .form-section {
+        display: none;
+    }
+    .form-section.active {
+        display: block;
+    }
+    label {
+        display: block;
+        margin-top: 10px;
+        font-weight: bold;
+        color: #00475a;
+    }
+    input[type="text"], input[type="email"], textarea {
+        width: 100%;
+        padding: 8px;
+        margin-top: 4px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        box-sizing: border-box;
+    }
+    textarea {
+        resize: vertical;
+    }
+    .buttons {
+        margin-top: 20px;
+        text-align: center;
+    }
+    .buttons button {
+        background-color: #00475a;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+        margin: 5px;
+        font-weight: bold;
+    }
+    .buttons button:hover {
+        background-color: #006080;
+    }
+</style>
+</head>
+<body>
+
+<div class="form-container">
+    <div class="logo">
+        <img src="https://va1768881362220.my.salesforce.com/sfc/dist/version/download/?oid=00DKj00000sFG7E&ids=068Kj00000dkkAvIAI&d=/a/Kj000003NrKW/sAmWnOQGsI06G.FhKUdTLBIoJC9r6rtbK.XVmWOgRRY&operationContext=DELIVERY&viewId=05HKj000000fnRUMAY&dpt=" alt="WABAG Logo">
+    </div>
+    <h2>Project Enquiry Form</h2>
+
+    <form action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00DKj00000sFG7E" method="POST">
+        <input type="hidden" name="oid" value="00DKj00000sFG7E">
+        <input type="hidden" name="retURL" value="http://google.com">
+
+        <!-- Contact Details Section -->
+        <div class="form-section active" id="contact-section">
+            <label for="first_name">First Name</label>
+            <input id="first_name" maxlength="40" name="first_name" type="text" required>
+
+            <label for="last_name">Last Name</label>
+            <input id="last_name" maxlength="80" name="last_name" type="text" required>
+
+            <label for="email">Email</label>
+            <input id="email" maxlength="80" name="email" type="email" required>
+
+            <label for="phone">Phone</label>
+            <input id="phone" maxlength="40" name="phone" type="text">
+
+            <label for="company">Company</label>
+            <input id="company" maxlength="40" name="company" type="text">
+
+            <div class="buttons">
+                <button type="button" onclick="showSection('address-section')">Next</button>
+            </div>
+        </div>
+
+        <!-- Address Details Section -->
+        <div class="form-section" id="address-section">
+            <label for="street">Street</label>
+            <textarea name="street" rows="3"></textarea>
+
+            <label for="city">City</label>
+            <input id="city" maxlength="40" name="city" type="text">
+
+            <label for="state">State/Province</label>
+            <input id="state" maxlength="20" name="state" type="text">
+
+            <label for="country">Country</label>
+            <input id="country" maxlength="40" name="country" type="text">
+
+            <label for="zip">Postal Code</label>
+            <input id="zip" maxlength="20" name="zip" type="text">
+
+            <div class="buttons">
+                <button type="button" onclick="showSection('contact-section')">Back</button>
+                <button type="submit">Submit Project Enquiry</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+function showSection(sectionId) {
+    document.querySelectorAll('.form-section').forEach(section => section.classList.remove('active'));
+    document.getElementById(sectionId).classList.add('active');
+}
+</script>
+
+</body>
+</html>
